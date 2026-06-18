@@ -1,0 +1,533 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker Pro Dashboard</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>ExpenseTracker Pro</h2>
+        </div>
+
+        <ul>
+
+            <li><a href="#overview"><i class="fas fa-home"></i> Dashboard</a></li>
+
+            <li><a href="#transactions"><i class="fas fa-wallet"></i> Transactions</a></li>
+
+            <li><a href="#income"><i class="fas fa-money-bill-wave"></i> Income</a></li>
+
+            <li><a href="#expense"><i class="fas fa-credit-card"></i> Expenses</a></li>
+
+            <li><a href="#analytics"><i class="fas fa-chart-pie"></i> Analytics</a></li>
+
+            <li><a href="#budget"><i class="fas fa-piggy-bank"></i> Budget</a></li>
+
+            <li><a href="#reports"><i class="fas fa-file-alt"></i> Reports</a></li>
+
+           <li>
+    <a href="#" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <!-- Navbar -->
+
+       <!-- ================= Top Navigation Bar ================= -->
+<nav class="navbar">
+
+    <!-- Search Section -->
+    <div class="navbar-search">
+
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search transactions, categories, or reports..."
+            >
+        </div>
+
+    </div>
+
+    <!-- Right Actions -->
+    <div class="navbar-actions">
+
+        <!-- Dark Mode Toggle -->
+        <button id="darkModeBtn" class="nav-btn" title="Toggle Dark Mode">
+            <i class="fas fa-moon"></i>
+        </button>
+
+        <!-- Notifications -->
+        <button class="nav-btn notification-btn" title="Notifications">
+            <i class="fas fa-bell"></i>
+            <span class="notification-badge">3</span>
+        </button>
+
+        <!-- User Profile -->
+        <div class="user-profile">
+
+            <img
+                src="https://images.pexels.com/photos/18885576/pexels-photo-18885576.jpeg?cs=srgb&dl=pexels-dhanno-18885576.jpg&fm=jpg"
+                alt="User Profile"
+                class="profile-image"
+            >
+
+            <div class="user-details">
+                <h4>ROHAMA HAIDER</h4>
+                <span>Premium Member</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+        <!-- Dashboard Overview -->
+
+        <section id="overview">
+
+            <h1>Dashboard Overview</h1>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Total Income</h3>
+                    <p id="totalIncome">$0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Expense</h3>
+                    <p id="totalExpense">$0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Current Balance</h3>
+                    <p id="balance">$0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Monthly Summary</h3>
+                    <p id="monthlySummary">$0</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Analytics -->
+
+        <!-- ================= Analytics Dashboard ================= -->
+<section id="analytics" class="section">
+
+    <h2 class="section-title">Analytics Dashboard</h2>
+
+    <div class="chart-row">
+
+        <!-- Expense Distribution -->
+        <div class="chart-card">
+            <h3>Expense Distribution</h3>
+             <canvas id="incomeExpenseChart"></canvas>
+        </div>
+
+        <!-- Monthly Spending -->
+        <div class="chart-card">
+            <h3>Monthly Spending</h3>
+             <canvas id="categoryChart"></canvas>
+        </div>
+
+        <!-- Income Trend -->
+        <div class="chart-card">
+            <h3>Income Trend</h3>
+          <canvas id="trendChart"></canvas>
+        </div>
+
+    </div>
+
+</section>
+        
+
+        <!-- Add Transaction -->
+<section id="transactions" class="section">
+
+    <h2 class="section-title">Transaction Management</h2>
+
+    <div class="form-container">
+
+        <form id="transactionForm" class="transaction-form">
+
+            <!-- Transaction Title -->
+            <div class="form-group">
+                <label for="title">Transaction Title</label>
+                <input 
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="e.g. Grocery Shopping"
+                    required
+                />
+            </div>
+
+            <!-- Amount -->
+            <div class="form-group">
+                <label for="amount">Amount</label>
+                <input 
+                    type="number"
+                    id="amount"
+                    name="amount"
+                    placeholder="e.g. 5000"
+                    required
+                />
+            </div>
+
+            <!-- Type -->
+            <div class="form-group">
+                <label for="type">Transaction Type</label>
+                <select id="type" name="type">
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+            </div>
+
+            <!-- Category -->
+           <div class="form-group">
+    <label for="transactionCategory">Category</label>
+
+    <select
+        id="transactionCategory"
+        name="category"
+        required
+    >
+        <option value="">Select Category</option>
+        <option value="Food">Food</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Transport">Transport</option>
+        <option value="Bills">Bills</option>
+        <option value="Salary">Salary</option>
+    </select>
+</div>
+
+            <!-- Date -->
+            <div class="form-group">
+    <label for="transactionDate">Date</label>
+
+    <input
+        type="date"
+        id="transactionDate"
+        name="date"
+        required
+    >
+</div>
+
+            <!-- Submit -->
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                    + Add Transaction
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+        <!-- ================= Search & Filter ================= -->
+<section id="filters" class="section">
+
+    <h2 class="section-title">Search & Filter Transactions</h2>
+
+    <div class="filter-container">
+
+        <form class="filter-form">
+
+            <!-- Search -->
+            <div class="form-group">
+                <label for="search">Search</label>
+                <input 
+                    type="text"
+                    id="search"
+                    name="search"
+                    placeholder="Search by title, category, or amount..."
+                />
+            </div>
+
+            <!-- Date Filter -->
+            <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" />
+            </div>
+
+            <!-- Category Filter -->
+            <div class="form-group">
+                <label for="category">Category</label>
+                <input type="date" id="filterDate">
+                <select id="filterCategory"> name="category">
+                    <option value="all">All Categories</option>
+                    <option value="food">Food</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="salary">Salary</option>
+                    <option value="transport">Transport</option>
+                    <option value="bills">Bills</option>
+                </select>
+            </div>
+
+            <!-- Sort Filter -->
+            <div class="form-group">
+                <label for="sort">Sort By</label>
+                <select id="sort" name="sort">
+                    <option value="asc">Amount: Low to High</option>
+                    <option value="desc">Amount: High to Low</option>
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                </select>
+            </div>
+
+            <!-- Action Button -->
+           <button type="button" onclick="applyFilter()" class="btn-primary">
+    Apply Filters
+</button>
+        </form>
+
+    </div>
+
+<!-- ================= Transaction History ================= -->
+<section id="transaction-history" class="section">
+
+    <h2 class="section-title">Transaction History</h2>
+
+    <div class="table-wrapper">
+
+        <table class="transaction-table">
+
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Amount</th>
+                    <th>Category</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Salary</td>
+                    <td class="amount income">$5,000</td>
+                    <td>Salary</td>
+                    <td><span class="badge income">Income</span></td>
+                    <td>01-06-2026</td>
+
+                    <td class="actions">
+                        <div class="action-group">
+                            <button class="btn edit">Edit</button>
+                            <button class="btn delete">Delete</button>
+                            <button class="btn view">View</button>
+                        </div>
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+        <!-- Budget Management -->
+
+       <!-- ================= Budget Management ================= -->
+<section id="budget" class="section">
+
+    <h2 class="section-title">Budget Management</h2>
+
+    <div class="budget-container">
+
+        <!-- Budget Input -->
+        <div class="budget-input-box">
+
+            <label for="budgetAmount">Monthly Budget</label>
+
+            <input 
+                type="number"
+                id="budgetAmount"
+                name="budgetAmount"
+                placeholder="Enter monthly budget (e.g. 50000)"
+            />
+
+            <div class="budget-actions">
+                <button onclick="createBudget()" class="btn primary">Create Budget</button>
+<button onclick="updateBudget()" class="btn secondary">Update Budget</button>
+            </div>
+
+        </div>
+
+        <!-- Budget Progress -->
+        <div class="budget-progress-box">
+
+            <h4>Budget Overview</h4>
+
+            <progress value="40" max="100"></progress>
+
+            <p class="budget-status">40% of budget utilized</p>
+
+        </div>
+
+        <!-- Warning -->
+        <div class="budget-warning">
+            ⚠ Budget Alert: You are approaching your spending limit.
+        </div>
+
+    </div>
+
+</section>
+
+    
+
+            <!-- Actions -->
+            <div class="goal-actions">
+            
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+        <!-- Reports -->
+
+      <!-- ================= Reports & Exports ================= -->
+<section id="reports" class="section">
+
+    <h2 class="section-title">Reports & Export Center</h2>
+
+    <div class="reports-container">
+
+        <!-- Reports Section -->
+        <div class="report-group">
+
+            <h4>Generate Reports</h4>
+
+            <div class="button-grid">
+
+                <button class="btn report">Weekly Report</button>
+                <button class="btn report">Monthly Report</button>
+                <button class="btn report">Yearly Report</button>
+                <button class="btn report">Category Analysis</button>
+
+            </div>
+
+        </div>
+
+        <!-- Export Section -->
+        <div class="export-group">
+
+            <h4>Export Data</h4>
+
+            <div class="button-grid">
+
+                <button class="btn export">Export as CSV</button>
+                <button class="btn export">Export as PDF</button>
+                <button class="btn backup">Backup Data</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- Notifications -->
+
+       <!-- ================= Notifications ================= -->
+<section id="notifications" class="section">
+
+    <h2 class="section-title">Notifications Center</h2>
+
+    <div class="notifications-container">
+
+        <!-- Notification Header -->
+        <div class="notifications-header">
+            <h4>Recent Updates</h4>
+        </div>
+
+        <!-- Notification Box -->
+        <div class="notification-box">
+
+            <div class="empty-state">
+                <p>No new notifications at the moment.</p>
+                <small>Your alerts, updates, and reminders will appear here.</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+        </form>
+
+    </div>
+
+</section>
+        <!-- Pagination -->
+
+        <!-- ================= Pagination ================= -->
+<section id="pagination" class="section">
+
+    <div class="pagination-container">
+
+        <nav class="pagination" aria-label="Transaction Pagination">
+
+            <button class="page-btn prev" disabled>
+                ← Previous
+            </button>
+
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+
+            <button class="page-btn next">
+                Next →
+            </button>
+
+        </nav>
+
+    </div>
+
+</section>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

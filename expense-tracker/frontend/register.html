@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Expense Tracker Pro</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="css/register.css">
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <!-- Left Section -->
+
+        <div class="register-left">
+
+            <div class="brand-content">
+
+                <h1>Expense Tracker Pro</h1>
+
+                <p>
+                    Create your account and start managing
+                    your income, expenses, budgets, savings
+                    goals, reports, analytics and financial
+                    planning from one powerful dashboard.
+                </p>
+
+                <div class="features">
+
+                    <div class="feature">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Advanced Analytics</span>
+                    </div>
+
+                    <div class="feature">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span>Expense Tracking</span>
+                    </div>
+
+                    <div class="feature">
+                        <i class="fa-solid fa-piggy-bank"></i>
+                        <span>Budget Management</span>
+                    </div>
+
+                    <div class="feature">
+                        <i class="fa-solid fa-bullseye"></i>
+                        <span>Savings Goals</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Right Section -->
+
+        <div class="register-right">
+
+            <div class="register-card">
+
+                <h2>Create Account</h2>
+
+                <p class="subtitle">
+                    Register to access Expense Tracker Pro
+                </p>
+
+                <!-- Error / Success Message -->
+
+                <div id="messageBox"></div>
+
+                <!-- Registration Form -->
+
+                <form id="registerForm">
+
+                    <!-- Full Name -->
+
+                    <div class="input-group">
+
+                        <label>Full Name</label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            <input
+                                type="text"
+                                id="fullName"
+                                placeholder="Enter your full name"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Username -->
+
+                    <div class="input-group">
+
+                        <label>Username</label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-at"></i>
+
+                            <input
+                                type="text"
+                                id="username"
+                                placeholder="Choose username"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Email -->
+
+                    <div class="input-group">
+
+                        <label>Email Address</label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Enter email"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Phone -->
+
+                    <div class="input-group">
+
+                        <label>Phone Number</label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-phone"></i>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                placeholder="Enter phone number">
+
+                        </div>
+
+                    </div>
+
+                    <!-- Password -->
+
+                    <div class="input-group">
+
+                        <label>Password</label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Create password"
+                                required>
+
+                          
+
+                        </div>
+
+                    </div>
+
+                    <!-- Confirm Password -->
+
+                    <div class="input-group">
+
+                        <label>Confirm Password</label>
+
+                        <div class="input-box">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Confirm password"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Currency -->
+
+                    <div class="input-group">
+
+                        <label>Preferred Currency</label>
+
+                        <select id="currency">
+
+                            <option value="PKR">PKR</option>
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                            <option value="GBP">GBP</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Terms -->
+
+                    <div class="terms">
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                required>
+
+                            I agree to the Terms &
+                            Conditions and Privacy Policy
+
+                        </label>
+
+                    </div>
+
+                    <!-- Register Button -->
+
+                    <button
+                        type="submit"
+                        class="register-btn">
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        Create Account
+
+                    </button>
+
+                </form>
+
+                <!-- Divider -->
+
+                <div class="divider">
+
+                    <span>OR</span>
+
+                </div>
+
+                <!-- Social Registration -->
+
+                <div class="social-buttons">
+
+                    <button class="google-btn">
+
+                        <i class="fa-brands fa-google"></i>
+
+                        Continue with Google
+
+                    </button>
+
+                    <button class="github-btn">
+
+                        <i class="fa-brands fa-github"></i>
+
+                        Continue with GitHub
+
+                    </button>
+
+                </div>
+
+                <!-- Login Link -->
+
+                <div class="login-link">
+
+                    <p>
+
+                        Already have an account?
+
+                        <a href="login.html">
+
+                            Login Here
+
+                        </a>
+
+                    </p>
+
+                </div>
+
+                <!-- Security -->
+
+                <div class="security-info">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Passwords protected using
+                    BCrypt Encryption & JWT Authentication
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/auth.js"></script>
+
+</body>
+
+</html>

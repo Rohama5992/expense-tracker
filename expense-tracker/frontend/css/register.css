@@ -1,0 +1,366 @@
+/* =========================================
+   EXPENSE TRACKER PRO
+   REGISTER PAGE STYLING
+========================================= */
+
+/* Google Font (optional if not already in style.css) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* =========================
+   GLOBAL RESET (safe scoped)
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.register-container {
+    display: flex;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+}
+
+/* =========================
+   LEFT SIDE (INFO PANEL)
+========================= */
+
+.register-left {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    color: white;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    position: relative;
+    overflow: hidden;
+}
+
+/* decorative glow */
+.register-left::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    top: -100px;
+    left: -100px;
+    filter: blur(60px);
+}
+
+.brand-content {
+    max-width: 450px;
+    z-index: 2;
+}
+
+.brand-content h1 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.brand-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 0.9;
+    margin-bottom: 30px;
+}
+
+/* feature boxes */
+.features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.feature {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 12px 15px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s ease;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+}
+
+.feature:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.feature i {
+    font-size: 18px;
+}
+
+/* =========================
+   RIGHT SIDE (FORM)
+========================= */
+
+.register-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: #f8fafc;
+}
+
+/* card */
+.register-card {
+    width: 100%;
+    max-width: 520px;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.register-card h2 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    color: #1e293b;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   INPUT FIELDS
+========================= */
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    color: #334155;
+    font-weight: 500;
+}
+
+.input-box {
+    position: relative;
+}
+
+.input-box input,
+select {
+    width: 100%;
+    padding: 12px 15px 12px 42px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    outline: none;
+    transition: 0.3s;
+    font-size: 0.95rem;
+    background: #f8fafc;
+}
+
+.input-box input:focus,
+select:focus {
+    border-color: #2563eb;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* icons */
+.input-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+}
+
+/* password toggle */
+.toggle-password {
+    right: 12px;
+    left: auto !important;
+    cursor: pointer;
+}
+
+/* =========================
+   TERMS
+========================= */
+
+.terms {
+    font-size: 0.85rem;
+    color: #475569;
+    margin: 15px 0;
+}
+
+.terms input {
+    margin-right: 8px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.register-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin-top: 10px;
+}
+
+.register-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+}
+
+/* =========================
+   DIVIDER
+========================= */
+
+.divider {
+    text-align: center;
+    margin: 20px 0;
+    position: relative;
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 40%;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.divider::before {
+    left: 0;
+}
+
+.divider::after {
+    right: 0;
+}
+
+/* =========================
+   SOCIAL BUTTONS
+========================= */
+
+.social-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.social-buttons button {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.social-buttons button:hover {
+    background: #f1f5f9;
+}
+
+/* =========================
+   LOGIN LINK
+========================= */
+
+.login-link {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+.login-link a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* =========================
+   MESSAGE BOX
+========================= */
+
+#messageBox {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+/* =========================
+   SECURITY INFO
+========================= */
+
+.security-info {
+    margin-top: 15px;
+    font-size: 0.75rem;
+    color: #64748b;
+    text-align: center;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+
+    .register-container {
+        flex-direction: column;
+    }
+
+    .register-left {
+        padding: 40px;
+        text-align: center;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .register-card {
+        padding: 25px;
+    }
+
+    .brand-content h1 {
+        font-size: 2rem;
+    }
+
+}
